@@ -4,37 +4,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Bloom | Student Planner</title>
-
-<!-- PDF.js library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<title>Study Bloom | Your Study Planner</title>
 
 <style>
 :root {
-    --bg: #fff0f5;
+    --bg: #fff0f6;
     --card: #ffffff;
-    --primary: #e98aaa;
-    --secondary: #f8c5d8;
-    --text: #624653;
+    --primary: #e78caf;
+    --secondary: #f8d0df;
+    --text: #694456;
     --soft: #fff8fb;
+    --shadow: rgba(120,50,80,.08);
 }
 
 [data-theme="blue"] {
     --bg: #eaf4ff;
     --card: #ffffff;
     --primary: #78aee8;
-    --secondary: #c3ddfa;
+    --secondary: #c5dff8;
     --text: #405c7a;
     --soft: #f5faff;
+    --shadow: rgba(40,90,150,.08);
+}
+
+[data-theme="rainbow"] {
+    --bg: #fff5e9;
+    --card: #ffffff;
+    --primary: #a67cdb;
+    --secondary: #f6c5df;
+    --text: #604b79;
+    --soft: #fff9f3;
+    --shadow: rgba(120,70,130,.10);
 }
 
 [data-theme="neutral"] {
-    --bg: #f4f2ee;
+    --bg: #ffffff;
     --card: #ffffff;
-    --primary: #9c988d;
-    --secondary: #dedbd3;
-    --text: #514e47;
-    --soft: #faf9f6;
+    --primary: #222222;
+    --secondary: #d5d5d5;
+    --text: #171717;
+    --soft: #f5f5f5;
+    --shadow: rgba(0,0,0,.07);
 }
 
 * {
@@ -46,48 +56,57 @@
 body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Trebuchet MS', sans-serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
     min-height: 100vh;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 header {
-    padding: 25px 7%;
+    background: var(--card);
+    padding: 22px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 1px solid var(--secondary);
 }
 
 .logo {
-    font-size: 27px;
+    font-size: 28px;
     font-weight: bold;
     color: var(--primary);
 }
 
 header p {
-    font-size: 13px;
+    font-size: 12px;
     margin-top: 5px;
 }
 
 .themes {
     display: flex;
-    gap: 8px;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .themes button {
+    background: var(--soft);
+    color: var(--text);
     border: 1px solid var(--secondary);
-    padding: 9px 13px;
-    border-radius: 20px;
-    background: white;
-    cursor: pointer;
+    border-radius: 25px;
+    padding: 9px 12px;
+    font-size: 12px;
 }
 
 main {
     max-width: 1050px;
     margin: auto;
-    padding: 20px;
+    padding: 25px 20px;
 }
 
 .welcome {
@@ -96,156 +115,231 @@ main {
 
 .welcome h1 {
     font-size: 30px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .welcome p {
-    opacity: 0.8;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .card {
     background: var(--card);
+    border: 1px solid var(--secondary);
+    border-radius: 23px;
     padding: 25px;
-    border-radius: 20px;
-    margin-bottom: 22px;
-    box-shadow: 0 5px 20px #00000008;
+    margin-bottom: 23px;
+    box-shadow: 0 5px 20px var(--shadow);
 }
 
 .card h2 {
     font-size: 21px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
-.card p {
+.card > p {
     font-size: 14px;
-    margin-bottom: 15px;
-    line-height: 1.6;
+    line-height: 1.7;
+    margin-bottom: 18px;
 }
 
-input, button {
-    font: inherit;
+label {
+    font-size: 13px;
+    font-weight: bold;
 }
 
-input[type="number"] {
+input, select {
+    font-family: inherit;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    display: block;
     width: 100%;
     padding: 12px;
+    border-radius: 12px;
     border: 1px solid var(--secondary);
-    border-radius: 10px;
     background: var(--soft);
     color: var(--text);
-    margin: 8px 0 15px;
+    margin: 8px 0 17px;
+    outline: none;
 }
 
-.primary-btn {
+input:focus, select:focus {
+    border-color: var(--primary);
+}
+
+.primary {
     background: var(--primary);
     color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 12px;
-    cursor: pointer;
+    padding: 12px 21px;
+    border-radius: 25px;
+    font-weight: bold;
     margin: 5px 4px 5px 0;
-    transition: 0.2s;
 }
 
-.primary-btn:hover {
-    opacity: 0.8;
-    transform: translateY(-2px);
-}
-
-.secondary-btn {
+.secondary {
     background: var(--soft);
     color: var(--text);
     border: 1px solid var(--secondary);
-    padding: 12px 20px;
-    border-radius: 12px;
-    cursor: pointer;
+    padding: 11px 18px;
+    border-radius: 25px;
     margin: 5px 4px 5px 0;
 }
 
-.timer {
+.primary:hover, .secondary:hover {
+    opacity: .8;
+    transform: translateY(-1px);
+}
+
+.subject-card {
+    background: var(--soft);
+    border: 1px solid var(--secondary);
+    border-radius: 17px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.subject-card h3 {
+    margin-bottom: 13px;
+    font-size: 16px;
+}
+
+.subject-card input[type="file"] {
+    width: 100%;
+    margin: 8px 0;
+    font-size: 12px;
+}
+
+.file-name {
+    font-size: 12px;
+    margin-top: 5px;
+    word-break: break-word;
+}
+
+.subject-card a {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.time-display {
     font-size: 55px;
     font-weight: bold;
-    color: var(--primary);
     text-align: center;
+    color: var(--primary);
     margin: 20px 0;
     font-variant-numeric: tabular-nums;
 }
 
 .timer-label {
     text-align: center;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 2px;
-    text-transform: uppercase;
 }
 
-.timer-controls {
+.timer-card {
     text-align: center;
-}
-
-input[type="file"] {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    border: 2px dashed var(--secondary);
-    border-radius: 12px;
-    margin: 15px 0;
-    background: var(--soft);
 }
 
 .status {
     background: var(--soft);
-    padding: 13px;
-    border-radius: 10px;
-    margin: 15px 0;
-    font-size: 14px;
-}
-
-.question {
-    background: var(--soft);
-    padding: 18px;
+    padding: 14px;
+    border: 1px dashed var(--secondary);
     border-radius: 13px;
-    margin: 15px 0;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.6;
 }
 
-.question h3 {
-    font-size: 15px;
-    margin-bottom: 13px;
-}
-
-.option {
-    display: block;
-    padding: 10px;
-    border: 1px solid var(--secondary);
-    border-radius: 10px;
-    margin: 7px 0;
-    cursor: pointer;
-}
-
-.option:hover {
-    background: var(--secondary);
-}
-
-.option input {
-    margin-right: 8px;
-}
-
-#quizArea {
+#planSection {
     display: none;
 }
 
-#quizTimer {
-    color: var(--primary);
-    font-size: 30px;
-    font-weight: bold;
+.plan-item {
+    padding: 17px;
+    border-radius: 15px;
+    background: var(--soft);
+    border: 1px solid var(--secondary);
+    margin: 12px 0;
+}
+
+.plan-item h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.plan-item p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.plan-item.study {
+    border-left: 5px solid var(--primary);
+}
+
+.plan-item.break {
+    border-left: 5px solid #86b9a0;
+}
+
+.plan-item.active {
+    outline: 2px solid var(--primary);
+}
+
+.plan-item.completed {
+    opacity: .55;
+}
+
+.plan-actions {
+    margin-top: 10px;
+}
+
+.progress-bg {
+    height: 10px;
+    border-radius: 20px;
+    background: var(--secondary);
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: .3s;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.summary {
+    background: var(--soft);
+    padding: 16px;
+    border-radius: 15px;
     text-align: center;
-    margin: 15px;
+}
+
+.summary strong {
+    font-size: 23px;
+    display: block;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.summary span {
+    font-size: 12px;
 }
 
 footer {
+    background: var(--card);
+    padding: 25px;
     text-align: center;
-    padding: 30px;
-    font-size: 13px;
-    opacity: 0.7;
+    border-top: 1px solid var(--secondary);
+    font-size: 12px;
 }
 
 @media(max-width:600px) {
@@ -257,8 +351,16 @@ footer {
         font-size: 24px;
     }
 
-    .timer {
-        font-size: 43px;
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .time-display {
+        font-size: 45px;
+    }
+
+    .card {
+        padding: 19px;
     }
 }
 </style>
@@ -269,484 +371,269 @@ footer {
 <header>
     <div>
         <div class="logo">✿ Study Bloom</div>
-        <p>Your little corner of productivity.</p>
+        <p>Your little corner of productivity ♡</p>
     </div>
 
     <div class="themes">
-        <button onclick="changeTheme('pink')">🌸 Pink</button>
+        <button onclick="changeTheme('rainbow')">🌈 Rainbow</button>
         <button onclick="changeTheme('blue')">🩵 Blue</button>
-        <button onclick="changeTheme('neutral')">🤍 Neutral</button>
+        <button onclick="changeTheme('pink')">🌸 Pink</button>
+        <button onclick="changeTheme('neutral')">⚫ Neutral</button>
     </div>
 </header>
 
 <main>
 
 <section class="welcome">
-    <h1>Hello, Student! ✨</h1>
-    <p>Take a breath, organise your studies and bloom at your own pace.</p>
-</section>
-
-<!-- STUDY TIMER -->
-<section class="card">
-    <h2>📚 Study Session</h2>
-    <p>Set your preferred study duration and get started!</p>
-
-    <label>Study duration (minutes)</label>
-    <input type="number" id="studyMinutes" value="25" min="1" max="600">
-
-    <div class="timer-label">STUDY TIME</div>
-    <div class="timer" id="studyDisplay">25:00</div>
-
-    <div class="timer-controls">
-        <button class="primary-btn" onclick="startStudy()">Start</button>
-        <button class="secondary-btn" onclick="pauseTimer()">Pause</button>
-        <button class="secondary-btn" onclick="resetStudy()">Reset</button>
-    </div>
-
-    <div class="status" id="studyStatus">
-        Ready for a productive session? 🌷
-    </div>
-</section>
-
-<!-- BREAK TIMER -->
-<section class="card">
-    <h2>☁️ Break Time</h2>
-    <p>Everyone deserves a little rest. Choose your break duration!</p>
-
-    <label>Break duration (minutes)</label>
-    <input type="number" id="breakMinutes" value="5" min="1" max="120">
-
-    <div class="timer-label">BREAK TIME</div>
-    <div class="timer" id="breakDisplay">05:00</div>
-
-    <div class="timer-controls">
-        <button class="primary-btn" onclick="startBreak()">Start Break</button>
-        <button class="secondary-btn" onclick="pauseTimer()">Pause</button>
-        <button class="secondary-btn" onclick="resetBreak()">Reset</button>
-    </div>
-
-    <div class="status" id="breakStatus">
-        Your break is waiting for you. ☁️
-    </div>
-</section>
-
-<!-- PDF QUIZ -->
-<section class="card">
-    <h2>📝 Mini Study Quiz</h2>
+    <h1>Let's make today productive! ✨</h1>
     <p>
-        Upload your subject's PDF and test your understanding!
-        Three questions will be generated from the extracted study material.
+        Organise your subjects, create your own study schedule
+        and learn at your own pace.
+    </p>
+</section>
+
+<!-- SUBJECT SETUP -->
+
+<section class="card">
+
+    <h2>📚 My Subjects</h2>
+
+    <p>
+        Tell us what you're studying. Add your subjects,
+        choose their difficulty and upload their study material.
     </p>
 
-    <input type="file" id="pdfInput" accept=".pdf,application/pdf">
+    <label>Number of subjects</label>
+    <input type="number" id="subjectCount"
+    min="1" max="15" value="3">
 
-    <div id="pdfStatus" class="status">
-        No PDF uploaded yet.
-    </div>
-
-    <button class="primary-btn" onclick="generateQuiz()">
-        Generate My Quiz ✨
+    <button class="primary" onclick="createSubjects()">
+        Add My Subjects +
     </button>
 
-    <div id="quizArea">
-        <div id="quizTimer">03:00</div>
-        <p style="text-align:center">
-            Answer all three questions. You need at least 2 correct answers to pass!
-        </p>
+    <div id="subjectContainer"></div>
 
-        <div id="questions"></div>
+</section>
 
-        <button class="primary-btn" onclick="submitQuiz()">
-            Submit Answers
-        </button>
+
+<!-- STUDY PREFERENCES -->
+
+<section class="card">
+
+    <h2>⏰ Study Preferences</h2>
+
+    <p>How much time do you have today?</p>
+
+    <label>Total focused study time (minutes)</label>
+    <input type="number" id="totalTime"
+    value="120" min="1" max="1440">
+
+    <label>Break duration between study sessions (minutes)</label>
+    <input type="number" id="breakTime"
+    value="10" min="1" max="120">
+
+    <button class="primary" onclick="generatePlan()">
+        Create My Study Plan ✨
+    </button>
+
+    <div class="status">
+        🌷 Difficult subjects receive more study time.
+        Your schedule is organised according to your available time.
     </div>
 
-    <div id="quizResult" class="status" style="display:none"></div>
+</section>
+
+
+<!-- GENERATED PLAN -->
+
+<section class="card" id="planSection">
+
+    <h2>🌸 Your Personal Study Plan</h2>
+
+    <p id="planDescription"></p>
+
+    <div class="grid">
+        <div class="summary">
+            <strong id="subjectSummary">0</strong>
+            <span>Subjects</span>
+        </div>
+
+        <div class="summary">
+            <strong id="studySummary">0</strong>
+            <span>Study minutes</span>
+        </div>
+    </div>
+
+    <div class="progress-bg">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p id="progressText">0% completed</p>
+
+    <div id="planList"></div>
+
+</section>
+
+
+<!-- TIMER -->
+
+<section class="card timer-card">
+
+    <h2>⏳ Study Timer</h2>
+
+    <p>Follow your generated schedule using your timer.</p>
+
+    <div class="timer-label" id="timerLabel">READY TO BEGIN</div>
+
+    <div class="time-display" id="timerDisplay">00:00</div>
+
+    <button class="primary" onclick="startTimer()">
+        Start
+    </button>
+
+    <button class="secondary" onclick="pauseTimer()">
+        Pause
+    </button>
+
+    <button class="secondary" onclick="resetTimer()">
+        Reset
+    </button>
+
+    <div class="status" id="timerStatus">
+        Your study session is waiting! ♡
+    </div>
+
 </section>
 
 </main>
 
 <footer>
-    Made with ♡ | Study Bloom © 2026
+    Study Bloom ✿ Made with love for curious minds.
 </footer>
+
 
 <script>
 
-// THEME SWITCHER
+// THEME SYSTEM
 
 function changeTheme(theme) {
     document.body.setAttribute("data-theme", theme);
 }
 
-// TIMER SYSTEM
 
-let timerInterval = null;
+// SUBJECT CREATION
+
+let subjects = [];
+let schedule = [];
+let currentTask = 0;
 let remainingSeconds = 0;
-let activeTimer = null;
+let timerInterval = null;
+let timerRunning = false;
 
-function displayTime(seconds, element) {
-    let mins = Math.floor(seconds / 60);
-    let secs = seconds % 60;
+function createSubjects() {
 
-    document.getElementById(element).textContent =
-        String(mins).padStart(2, "0") + ":" +
-        String(secs).padStart(2, "0");
-}
-
-function startTimer(type, minutes) {
-
-    if (!Number.isInteger(minutes) || minutes < 1) {
-        alert("Please enter a valid duration!");
-        return;
-    }
-
-    clearInterval(timerInterval);
-
-    if (activeTimer !== type || remainingSeconds <= 0) {
-        remainingSeconds = minutes * 60;
-    }
-
-    activeTimer = type;
-
-    const display = type === "study"
-        ? "studyDisplay"
-        : "breakDisplay";
-
-    const status = type === "study"
-        ? "studyStatus"
-        : "breakStatus";
-
-    document.getElementById(status).textContent =
-        type === "study" ? "Your study session is running! 📚"
-                         : "Enjoy your little break! ☁️";
-
-    displayTime(remainingSeconds, display);
-
-    timerInterval = setInterval(function() {
-
-        remainingSeconds--;
-
-        displayTime(remainingSeconds, display);
-
-        if (remainingSeconds <= 0) {
-
-            clearInterval(timerInterval);
-            timerInterval = null;
-            remainingSeconds = 0;
-
-            document.getElementById(status).textContent =
-                type === "study"
-                ? "Study session complete! Time to rest. 🌸"
-                : "Break finished! Ready to study again? ✨";
-
-            alert(type === "study"
-                ? "Great work! Your study session is complete!"
-                : "Your break is over. Let's get back to it!");
-
-        }
-
-    }, 1000);
-}
-
-function startStudy() {
-    startTimer(
-        "study",
-        Number(document.getElementById("studyMinutes").value)
-    );
-}
-
-function startBreak() {
-    startTimer(
-        "break",
-        Number(document.getElementById("breakMinutes").value)
-    );
-}
-
-function pauseTimer() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-}
-
-function resetStudy() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    activeTimer = null;
-
-    let minutes = Number(document.getElementById("studyMinutes").value);
-
-    if (!Number.isInteger(minutes) || minutes < 1) {
-        alert("Enter a valid study duration!");
-        return;
-    }
-
-    remainingSeconds = minutes * 60;
-    displayTime(remainingSeconds, "studyDisplay");
-    document.getElementById("studyStatus").textContent =
-        "Study timer reset. Ready when you are! 🌷";
-}
-
-function resetBreak() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    activeTimer = null;
-
-    let minutes = Number(document.getElementById("breakMinutes").value);
-
-    if (!Number.isInteger(minutes) || minutes < 1) {
-        alert("Enter a valid break duration!");
-        return;
-    }
-
-    remainingSeconds = minutes * 60;
-    displayTime(remainingSeconds, "breakDisplay");
-    document.getElementById("breakStatus").textContent =
-        "Break timer reset. ☁️";
-}
-
-// PDF EXTRACTION
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-let pdfText = "";
-let quizQuestions = [];
-let quizInterval = null;
-let quizTime = 180;
-
-document.getElementById("pdfInput").addEventListener(
-    "change", async function(event) {
-
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    if (file.type !== "application/pdf") {
-        alert("Please upload a PDF file.");
-        return;
-    }
-
-    if (file.size > 20 * 1024 * 1024) {
-        alert("Please upload a PDF smaller than 20 MB.");
-        return;
-    }
-
-    document.getElementById("pdfStatus").textContent =
-        "Reading your study material... Please wait.";
-
-    document.getElementById("quizArea").style.display = "none";
-
-    document.getElementById("quizResult").style.display = "none";
-
-    pdfText = "";
-    quizQuestions = [];
-
-    try {
-
-        const buffer = await file.arrayBuffer();
-
-        const pdf = await pdfjsLib.getDocument({
-            data: new Uint8Array(buffer)
-        }).promise;
-
-        let extractedText = [];
-
-        for (let i = 1; i <= pdf.numPages; i++) {
-
-            const page = await pdf.getPage(i);
-            const content = await page.getTextContent();
-
-            const pageText = content.items
-                .map(item => item.str)
-                .join(" ");
-
-            extractedText.push(pageText);
-        }
-
-        pdfText = extractedText.join(" ");
-
-        if (pdfText.trim().length < 100) {
-            throw new Error(
-                "Not enough readable text. This may be a scanned PDF."
-            );
-        }
-
-        document.getElementById("pdfStatus").textContent =
-            "✓ PDF successfully uploaded! " +
-            pdf.numPages + " pages read. You can generate your quiz.";
-
-    } catch(error) {
-
-        pdfText = "";
-
-        document.getElementById("pdfStatus").textContent =
-            "Could not read PDF: " + error.message;
-
-    }
-
-});
-
-// QUIZ GENERATOR
-
-const stopWords = new Set([
-    "about","above","after","again","against","being",
-    "between","because","before","below","could","their",
-    "there","these","those","which","where","while",
-    "would","should","through","under","using","having",
-    "other","another","every","first","second","third",
-    "also","from","that","this","with","when","what",
-    "into","than","then","them","they","have","were",
-    "been","will","your","such","each","more","most",
-    "some","many","very","only","both","does","done",
-    "over","upon","within","without","must","shall",
-    "might","used","make","made","like","much","same",
-    "here","just","often","however","therefore","thus",
-    "whose","whom","ours","hers","his","its","theirs",
-    "and","the","for","are","was","but","not","can",
-    "you","our","all","any","has","had","his","her",
-    "him","she","who","why","how","one","two","three"
-]);
-
-function generateQuiz() {
-
-    if (!pdfText) {
-        alert("Please upload a readable PDF first!");
-        return;
-    }
-
-    let sentences = pdfText
-        .replace(/\s+/g, " ")
-        .match(/[^.!?]+[.!?]+/g) || [];
-
-    sentences = sentences.filter(sentence =>
-        sentence.trim().split(/\s+/).length >= 7 &&
-        sentence.trim().length <= 300
+    const count = Number(
+        document.getElementById("subjectCount").value
     );
 
-    // Remove duplicate sentences
-
-    sentences = [...new Set(sentences)];
-
-    if (sentences.length < 3) {
-        alert("Not enough readable sentences to create three questions. Try a longer PDF.");
+    if (!Number.isInteger(count) || count < 1 || count > 15) {
+        alert("Please enter between 1 and 15 subjects.");
         return;
     }
 
-    // Shuffle sentences
-
-    sentences.sort(() => Math.random() - 0.5);
-
-    quizQuestions = [];
-
-    let usedAnswers = new Set();
-
-    for (let sentence of sentences) {
-
-        if (quizQuestions.length >= 3) break;
-
-        let words = sentence.match(/\b[A-Za-z][A-Za-z-]{3,}\b/g);
-
-        if (!words) continue;
-
-        let candidates = words.filter(word =>
-            !stopWords.has(word.toLowerCase()) &&
-            !usedAnswers.has(word.toLowerCase()) &&
-            !/^\d+$/.test(word)
-        );
-
-        if (candidates.length === 0) continue;
-
-        candidates.sort((a,b) => b.length - a.length);
-
-        let answer = candidates[0];
-
-        usedAnswers.add(answer.toLowerCase());
-
-        let distractors = [
-            ...new Set(
-                (pdfText.match(/\b[A-Za-z][A-Za-z-]{3,}\b/g) || [])
-                .filter(word =>
-                    !stopWords.has(word.toLowerCase()) &&
-                    word.toLowerCase() !== answer.toLowerCase()
-                )
-            )
-        ];
-
-        distractors.sort(() => Math.random() - 0.5);
-
-        if (distractors.length < 2) continue;
-
-        let options = [
-            answer,
-            distractors[0],
-            distractors[1]
-        ];
-
-        options.sort(() => Math.random() - 0.5);
-
-        quizQuestions.push({
-            sentence: sentence.replace(
-                new RegExp("\\b" + answer + "\\b"),
-                "________"
-            ),
-            answer: answer,
-            options: options
-        });
-    }
-
-    if (quizQuestions.length !== 3) {
-        alert("Could not create three unique questions. Try a longer PDF.");
-        return;
-    }
-
-    renderQuiz();
-}
-
-// DISPLAY QUESTIONS
-
-function renderQuiz() {
-
-    const container = document.getElementById("questions");
+    const container =
+        document.getElementById("subjectContainer");
 
     container.innerHTML = "";
 
-    quizQuestions.forEach((q, index) => {
+    for (let i = 0; i < count; i++) {
 
-        let html = `
-            <div class="question">
-                <h3>Question ${index + 1} of 3</h3>
-                <p>${escapeHTML(q.sentence)}</p>
+        container.innerHTML += `
+            <div class="subject-card">
+
+                <h3>📖 Subject ${i + 1}</h3>
+
+                <label>Subject name</label>
+
+                <input
+                    type="text"
+                    class="subjectName"
+                    placeholder="Example: Mathematics"
+                    required
+                >
+
+                <label>Difficulty level</label>
+
+                <select class="subjectDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="difficult">Difficult</option>
+                </select>
+
+                <label>Upload study material (PDF)</label>
+
+                <input
+                    type="file"
+                    class="subjectPDF"
+                    accept=".pdf,application/pdf"
+                >
+
+                <div class="file-name">
+                    No PDF selected.
+                </div>
+
+            </div>
         `;
 
-        q.options.forEach(option => {
+    }
 
-            html += `
-                <label class="option">
-                    <input type="radio"
-                    name="question${index}"
-                    value="${escapeHTML(option)}">
-                    ${escapeHTML(option)}
-                </label>
-            `;
+    const fileInputs =
+        container.querySelectorAll(".subjectPDF");
+
+    fileInputs.forEach((input, index) => {
+
+        input.addEventListener("change", function() {
+
+            const file = this.files[0];
+
+            const display =
+                this.parentElement.querySelector(".file-name");
+
+            if (!file) {
+                display.textContent = "No PDF selected.";
+                return;
+            }
+
+            if (file.type !== "application/pdf") {
+                alert("Please select a PDF file.");
+                this.value = "";
+                display.textContent = "No PDF selected.";
+                return;
+            }
+
+            if (file.size > 20 * 1024 * 1024) {
+                alert("PDF must be smaller than 20 MB.");
+                this.value = "";
+                display.textContent = "No PDF selected.";
+                return;
+            }
+
+            display.innerHTML =
+                "✓ " + escapeHTML(file.name) +
+                '<br><a href="' + URL.createObjectURL(file) +
+                '" target="_blank" rel="noopener">Open PDF ↗</a>';
 
         });
 
-        html += "</div>";
-
-        container.innerHTML += html;
-
     });
-
-    document.getElementById("quizArea").style.display = "block";
-
-    document.getElementById("quizResult").style.display = "none";
-
-    startQuizTimer();
 
 }
 
-// Prevent extracted PDF text from being treated as HTML
+
+// SAFE TEXT DISPLAY
 
 function escapeHTML(value) {
+
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -754,30 +641,348 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[char]);
+
 }
 
-// THREE-MINUTE QUIZ TIMER
 
-function startQuizTimer() {
+// STUDY PLAN GENERATOR
 
-    clearInterval(quizInterval);
+function generatePlan() {
 
-    quizTime = 180;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRunning = false;
 
-    updateQuizDisplay();
+    const nameInputs =
+        document.querySelectorAll(".subjectName");
 
-    quizInterval = setInterval(() => {
+    const difficultyInputs =
+        document.querySelectorAll(".subjectDifficulty");
 
-        quizTime--;
+    const pdfInputs =
+        document.querySelectorAll(".subjectPDF");
 
-        updateQuizDisplay();
+    if (nameInputs.length === 0) {
+        alert("Please add your subjects first!");
+        return;
+    }
 
-        if (quizTime <= 0) {
+    subjects = [];
 
-            clearInterval(quizInterval);
-            quizInterval = null;
+    for (let i = 0; i < nameInputs.length; i++) {
 
-            finishQuiz(true);
+        const name = nameInputs[i].value.trim();
+
+        if (!name) {
+            alert("Please enter a name for Subject " + (i + 1));
+            return;
+        }
+
+        subjects.push({
+
+            name: name,
+
+            difficulty: difficultyInputs[i].value,
+
+            pdf: pdfInputs[i].files[0] || null
+
+        });
+
+    }
+
+    const totalMinutes =
+        Number(document.getElementById("totalTime").value);
+
+    const breakMinutes =
+        Number(document.getElementById("breakTime").value);
+
+    if (
+        !Number.isInteger(totalMinutes) ||
+        totalMinutes < subjects.length ||
+        totalMinutes > 1440
+    ) {
+        alert("Please enter a valid study duration. Allow at least one minute per subject.");
+        return;
+    }
+
+    if (
+        !Number.isInteger(breakMinutes) ||
+        breakMinutes < 1 ||
+        breakMinutes > 120
+    ) {
+        alert("Please enter a valid break duration.");
+        return;
+    }
+
+
+    // DIFFICULTY WEIGHTS
+
+    const weights = {
+        easy: 1,
+        medium: 1.5,
+        difficult: 2.5
+    };
+
+    const totalWeight = subjects.reduce(
+        (sum, subject) =>
+            sum + weights[subject.difficulty],
+        0
+    );
+
+
+    // ALLOCATE STUDY TIME
+
+    let allocated = 0;
+
+    subjects.forEach((subject, index) => {
+
+        if (index === subjects.length - 1) {
+
+            subject.minutes = totalMinutes - allocated;
+
+        } else {
+
+            subject.minutes = Math.max(
+                1,
+                Math.floor(
+                    totalMinutes *
+                    weights[subject.difficulty] /
+                    totalWeight
+                )
+            );
+
+            allocated += subject.minutes;
+
+        }
+
+    });
+
+
+    // CREATE SCHEDULE
+
+    schedule = [];
+
+    subjects.forEach((subject, index) => {
+
+        schedule.push({
+
+            type: "study",
+
+            subject: subject.name,
+
+            minutes: subject.minutes,
+
+            pdf: subject.pdf,
+
+            completed: false
+
+        });
+
+        // Insert breaks between subjects
+
+        if (index < subjects.length - 1) {
+
+            schedule.push({
+
+                type: "break",
+
+                subject: "Rest and recharge",
+
+                minutes: breakMinutes,
+
+                completed: false
+
+            });
+
+        }
+
+    });
+
+
+    currentTask = 0;
+
+    remainingSeconds = schedule[0].minutes * 60;
+
+    displayTime();
+
+    renderPlan();
+
+    document.getElementById("planSection").style.display = "block";
+
+    document.getElementById("planDescription").textContent =
+        "Your schedule is ready! Follow each session one step at a time. ♡";
+
+    document.getElementById("subjectSummary").textContent =
+        subjects.length;
+
+    document.getElementById("studySummary").textContent =
+        totalMinutes;
+
+    document.getElementById("timerStatus").textContent =
+        "Your personalised study plan is ready!";
+
+    document.getElementById("timerLabel").textContent =
+        "READY TO BEGIN";
+
+    document.getElementById("planSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// DISPLAY GENERATED PLAN
+
+function renderPlan() {
+
+    const container =
+        document.getElementById("planList");
+
+    container.innerHTML = "";
+
+    let totalTasks = schedule.length;
+
+    let completedTasks =
+        schedule.filter(task => task.completed).length;
+
+    schedule.forEach((task, index) => {
+
+        const isBreak = task.type === "break";
+
+        const div = document.createElement("div");
+
+        div.className =
+            "plan-item " +
+            (isBreak ? "break" : "study") +
+            (task.completed ? " completed" : "") +
+            (index === currentTask ? " active" : "");
+
+        let material = "";
+
+        if (task.pdf && !isBreak) {
+
+            const link = document.createElement("a");
+
+            link.href = URL.createObjectURL(task.pdf);
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "Open study material ↗";
+
+            div.appendChild(link);
+
+        }
+
+        div.innerHTML = `
+            <h3>
+                ${isBreak ? "☁️ Break" : "📚 " +
+                escapeHTML(task.subject)}
+            </h3>
+
+            <p>
+                Duration: ${task.minutes} minutes<br>
+                Status: ${
+                    task.completed
+                    ? "✓ Completed"
+                    : index === currentTask
+                    ? "Currently selected"
+                    : "Upcoming"
+                }
+            </p>
+        `;
+
+        if (task.pdf && !isBreak) {
+
+            const link = document.createElement("a");
+
+            link.href = URL.createObjectURL(task.pdf);
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "Open study material ↗";
+
+            div.appendChild(link);
+
+        }
+
+        container.appendChild(div);
+
+    });
+
+    let percentage = Math.round(
+        completedTasks / totalTasks * 100
+    );
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        percentage + "% of your schedule completed.";
+
+}
+
+
+// TIMER
+
+function displayTime() {
+
+    const minutes = Math.floor(remainingSeconds / 60);
+
+    const seconds = remainingSeconds % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+}
+
+
+function startTimer() {
+
+    if (schedule.length === 0) {
+        alert("Generate your study plan first!");
+        return;
+    }
+
+    if (currentTask >= schedule.length) {
+        alert("You have completed your entire study plan!");
+        return;
+    }
+
+    if (timerRunning) return;
+
+    const task = schedule[currentTask];
+
+    if (remainingSeconds <= 0) {
+        remainingSeconds = task.minutes * 60;
+    }
+
+    timerRunning = true;
+
+    document.getElementById("timerLabel").textContent =
+        task.type === "study"
+        ? "STUDY SESSION"
+        : "BREAK TIME";
+
+    document.getElementById("timerStatus").textContent =
+        task.type === "study"
+        ? "Focus on " + task.subject + "! 📚"
+        : "Relax and recharge! ☁️";
+
+    timerInterval = setInterval(function() {
+
+        remainingSeconds--;
+
+        displayTime();
+
+        if (remainingSeconds <= 0) {
+
+            clearInterval(timerInterval);
+
+            timerInterval = null;
+
+            timerRunning = false;
+
+            completeCurrentTask();
 
         }
 
@@ -785,75 +990,47 @@ function startQuizTimer() {
 
 }
 
-function updateQuizDisplay() {
 
-    let mins = Math.floor(quizTime / 60);
-    let secs = quizTime % 60;
+function pauseTimer() {
 
-    document.getElementById("quizTimer").textContent =
-        String(mins).padStart(2, "0") + ":" +
-        String(secs).padStart(2, "0");
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timerRunning = false;
+
+    document.getElementById("timerStatus").textContent =
+        "Timer paused. Take your time! ♡";
 
 }
 
-// QUIZ RESULTS
 
-function submitQuiz() {
-    finishQuiz(false);
-}
+function resetTimer() {
 
-function finishQuiz(timedOut) {
+    clearInterval(timerInterval);
 
-    if (!quizInterval && !timedOut) return;
+    timerInterval = null;
 
-    clearInterval(quizInterval);
-    quizInterval = null;
+    timerRunning = false;
 
-    let score = 0;
-
-    quizQuestions.forEach((q, index) => {
-
-        let selected = document.querySelector(
-            `input[name="question${index}"]:checked`
-        );
-
-        if (
-            selected &&
-            selected.value.toLowerCase() ===
-            q.answer.toLowerCase()
-        ) {
-            score++;
-        }
-
-    });
-
-    const result = document.getElementById("quizResult");
-
-    result.style.display = "block";
-
-    if (score >= 2 && !timedOut) {
-
-        result.innerHTML =
-            `🌸 <strong>Congratulations! You passed!</strong><br>
-            Your score: ${score}/3<br>
-            Lovely work! Keep learning and growing.`;
-
-    } else {
-
-        result.innerHTML =
-            `📖 <strong>${timedOut ? "Time's up!" : "Not quite there yet!"}</strong><br>
-            Your score: ${score}/3<br>
-            You need at least 2 correct answers to pass.<br>
-            Review your material and try again!<br>
-            <button class="primary-btn" onclick="generateQuiz()">
-                Retake Quiz
-            </button>`;
-
+    if (schedule.length === 0 || currentTask >= schedule.length) {
+        alert("Generate a study plan first!");
+        return;
     }
 
+    remainingSeconds =
+        schedule[currentTask].minutes * 60;
+
+    displayTime();
+
+    document.getElementById("timerStatus").textContent =
+        "Timer reset. Ready when you are!";
+
 }
 
-</script>
 
-</body>
-</html>
+// COMPLETE TASK
+
+function completeCurrentTask() {
+
+    const task = schedule[currentTask
